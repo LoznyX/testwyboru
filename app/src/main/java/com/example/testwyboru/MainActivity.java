@@ -1,6 +1,7 @@
 package com.example.testwyboru;
 
 import android.os.Bundle;
+import android.view.View;
 import android.widget.Button;
 import android.widget.RadioButton;
 import android.widget.RadioGroup;
@@ -17,7 +18,7 @@ import java.util.ArrayList;
 public class MainActivity extends AppCompatActivity {
 
     private ArrayList<Pytanie> pytanieArrayList = new ArrayList<>();
-
+private int aktpytanie =0;
     private RadioGroup radioGroup;
     private TextView tresc;
 
@@ -52,6 +53,17 @@ public class MainActivity extends AppCompatActivity {
         };
 utworzPytanie();
 wypelnijWidokPytanie(0);
+buttonnext.setOnClickListener(
+        new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                if(aktpytanie < pytanieArrayList.size()-1) {
+                    aktpytanie++;
+                    wypelnijWidokPytanie(aktpytanie);
+                }
+            }
+        }
+);
     }
 
     private  void utworzPytanie() {
