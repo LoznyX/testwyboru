@@ -56,4 +56,12 @@
         android:backgroundTint="#75BCD1"
         android:text="nastepne" />
 
+    <TextView
+
+        android:id="@+id/textpopodp"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:textSize="20dp"
+        android:text="liczenie pop odp..." />
+
 </LinearLayout>

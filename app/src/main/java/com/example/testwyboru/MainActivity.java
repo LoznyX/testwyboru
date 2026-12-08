@@ -25,8 +25,11 @@ public class MainActivity extends AppCompatActivity {
         private RadioButton radioButtonA, radioButtonB, radioButtonC, radioButtonD;
 
         private RadioButton[] radioButtons;
+
+        private  TextView popOdptxt;
         private Button nastepne;
         private int aktualnePytanie = 0;
+
 
         @Override
         protected void onCreate(Bundle savedInstanceState) {
@@ -39,6 +42,7 @@ public class MainActivity extends AppCompatActivity {
                 return insets;
             });
 
+            popOdptxt = findViewById(R.id.textpopodp);
             tresc = findViewById(R.id.text11);
             radioGroup = findViewById(R.id.radioGrup);
             radioButtonA = findViewById(R.id.radioButtonA);
@@ -92,10 +96,9 @@ public class MainActivity extends AppCompatActivity {
                     }
             );
 
-
         }
 
-        private void utworzPytanie() {
+    private void utworzPytanie() {
             pytanieArrayList = new ArrayList<>();
             pytanieArrayList.add(
                     new Pytanie("system Android powstał o oparciu:",
@@ -128,8 +131,11 @@ public class MainActivity extends AppCompatActivity {
                     )
             );
 
-
+if(aktualnePytanie == 3) {
+    popOdptxt.setText("liczba poprawnych odp wynosi ");
+}
         }
+
 
 
         private void wypelnijWidokPytania(int ktorePytanie) {
@@ -139,6 +145,7 @@ public class MainActivity extends AppCompatActivity {
                 radioButtons[i].setText(aktualnePytanie.getOdpowiedzi()[i]);
             }
         }
+
 
         private boolean sprawdzOdpowiedz(int ktorePytania) {
             int zaznaczona = -1;
@@ -161,6 +168,7 @@ public class MainActivity extends AppCompatActivity {
             }
         }
 
+
         private boolean SprawdzOdpowiedz2(int aktualnePytanie) {
             for (int i = 0; i < radioButtons.length; i++) {
                 if (radioButtons[i].isChecked()) {
@@ -170,6 +178,7 @@ public class MainActivity extends AppCompatActivity {
             }
             return false;
         }
+
     }
 
 

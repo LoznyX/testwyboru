@@ -6,6 +6,11 @@ public class Pytanie {
     private  int poprawnaOdpowiedz;
     private boolean czyPoprawnieOdpowiedziano;
 
+    private int liczbapopr = getPoprawnaOdpowiedz();
+    private  int licznik = 0;
+
+
+
     public Pytanie(String trescPytania,
                    String odpA,String odpB,String odpC,String odpD, int poprawnaOdpowiedz) {
 
@@ -17,7 +22,11 @@ public class Pytanie {
                 odpC,
                 odpD
         };
+
     }
+
+
+
     public boolean sprawdzOdpowiedz(int odp) {
         if(odp == poprawnaOdpowiedz)
             czyPoprawnieOdpowiedziano = true;
@@ -26,6 +35,7 @@ public class Pytanie {
         return czyPoprawnieOdpowiedziano;
 
     }
+
     public String[] getOdpowiedzi() {
         return odpowiedzi;
     }
@@ -41,8 +51,23 @@ public class Pytanie {
     public boolean isCzyPoprawnieOdpowiedziano() {
         return czyPoprawnieOdpowiedziano;
     }
+    public int LicznikPopOdp() {
+        return licznik;
+    }
 
     public void setCzyPoprawnieOdpowiedziano(boolean czyPoprawnieOdpowiedziano) {
         this.czyPoprawnieOdpowiedziano = czyPoprawnieOdpowiedziano;
+    }
+
+    public int LicznikPopOdp(int licznik,int liczbapopr) {
+        if(liczbapopr == poprawnaOdpowiedz) {
+         licznik++;
+         return licznik;
+        } else {
+            return liczbapopr;
+        }
+
+
+
     }
 }
