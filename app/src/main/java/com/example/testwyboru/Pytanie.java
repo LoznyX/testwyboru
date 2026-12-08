@@ -1,37 +1,48 @@
 package com.example.testwyboru;
 
 public class Pytanie {
-    private String trescpyt;
-    private String[] odp;
-    private int poprawnaodp;
-    private  boolean czypoprawnieodpowiedziano;
+    private String trescPytania;
+    private  String[] odpowiedzi;
+    private  int poprawnaOdpowiedz;
+    private boolean czyPoprawnieOdpowiedziano;
 
-    public Pytanie(String trescpyt, int poprawnaodp, String odpA, String odpB, String odpC, String odpD) {
-        this.trescpyt = trescpyt;
-        this.poprawnaodp = poprawnaodp;
-        odp = new String[]{
-            odpA,
-            odpB,
-            odpC,
-            odpD
+    public Pytanie(String trescPytania,
+                   String odpA,String odpB,String odpC,String odpD, int poprawnaOdpowiedz) {
+
+        this.trescPytania = trescPytania;
+        this.poprawnaOdpowiedz = poprawnaOdpowiedz;
+        odpowiedzi = new String[]{
+                odpA,
+                odpB,
+                odpC,
+                odpD
         };
-        this.poprawnaodp = poprawnaodp;
-        czypoprawnieodpowiedziano = false;
+    }
+    public boolean sprawdzOdpowiedz(int odp) {
+        if(odp == poprawnaOdpowiedz)
+            czyPoprawnieOdpowiedziano = true;
+        else
+            czyPoprawnieOdpowiedziano = false;
+        return czyPoprawnieOdpowiedziano;
+
+    }
+    public String[] getOdpowiedzi() {
+        return odpowiedzi;
     }
 
-    public boolean isCzypoprawnieodpowiedziano() {
-        return czypoprawnieodpowiedziano;
+    public String getTrescPytania() {
+        return trescPytania;
     }
 
-    public int getPoprawnaodp() {
-        return poprawnaodp;
+    public int getPoprawnaOdpowiedz() {
+        return poprawnaOdpowiedz;
     }
 
-    public String getTrescpyt() {
-        return trescpyt;
+    public boolean isCzyPoprawnieOdpowiedziano() {
+        return czyPoprawnieOdpowiedziano;
     }
 
-    public String[] getOdp() {
-        return odp;
+    public void setCzyPoprawnieOdpowiedziano(boolean czyPoprawnieOdpowiedziano) {
+        this.czyPoprawnieOdpowiedziano = czyPoprawnieOdpowiedziano;
     }
 }
